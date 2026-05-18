@@ -1,0 +1,56 @@
+{
+  "name": "oa-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "preinstall": "node -e \"const ua=process.env.npm_config_user_agent||''; if(!ua.includes('yarn')){console.error('Please use Yarn for this monorepo.'); process.exit(1)}\"",
+    "prepare": "lefthook install",
+    "install:all": "yarn install",
+    "dev": "concurrently -k -n backend,frontend -c cyan,magenta \"yarn dev:backend\" \"yarn dev:frontend\"",
+    "dev:backend": "yarn workspace backend start:dev",
+    "dev:frontend": "yarn workspace frontend dev",
+    "build": "yarn workspace backend build && yarn workspace frontend build",
+    "lint": "yarn workspace backend lint && yarn workspace frontend lint",
+    "lint:fix": "yarn workspace backend lint:fix && yarn workspace frontend lint:fix",
+    "format": "yarn workspace backend format && yarn workspace frontend format && prettier --write \"*.{json,md,yml,yaml}\"",
+    "format:check": "yarn workspace backend format:check && yarn workspace frontend format:check && prettier --check \"*.{json,md,yml,yaml}\"",
+    "typecheck": "yarn workspace backend typecheck && yarn workspace frontend typecheck",
+    "quality:gate": "yarn lint && yarn format:check && yarn typecheck && yarn test",
+    "lint-staged": "lint-staged",
+    "test": "yarn workspace backend test"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,jsx,ts,tsx}": [
+      "eslint --fix --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css,scss,html}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@eslint/js": "^9.39.1",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.39.1",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-plugin-sonarjs": "^2.0.4",
+    "globals": "^16.5.0",
+    "lefthook": "^1.12.5",
+    "lint-staged": "^16.2.6",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.46.4"
+  }
+}

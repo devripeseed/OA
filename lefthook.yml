@@ -1,0 +1,10 @@
+pre-commit:
+  parallel: true
+  commands:
+    lint_staged:
+      run: yarn lint-staged
+
+pre-push:
+  commands:
+    quality_gate:
+      run: yarn quality:gate
